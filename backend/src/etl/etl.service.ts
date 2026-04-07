@@ -22,7 +22,6 @@ export class EtlService {
 
     const containerClient = new ContainerClient(containerUrl);
 
-    // list all blobs (files)
     for await (const blob of containerClient.listBlobsFlat()) {
       this.logger.log(`Processing blob: ${blob.name}`);
 
@@ -85,7 +84,6 @@ export class EtlService {
   transform(row: any) {
     try {
       const portName = row.portName?.trim();
-      // Handle both field name variants
       const locode = (row.locode || row.unLocCode || row.portCode)?.trim().toUpperCase();
 
       if (!portName || !locode) return null;
@@ -93,10 +91,8 @@ export class EtlService {
       const latitude = parseFloat(row.latitude);
       const longitude = parseFloat(row.longitude);
 
-      // Reject rows where mandatory coords are missing or invalid
       if (isNaN(latitude) || isNaN(longitude)) return null;
 
-      // Derive countryIso from locode (first 2 chars are always the country code)
       const countryIso = locode.slice(0, 2) || null;
 
       return {
