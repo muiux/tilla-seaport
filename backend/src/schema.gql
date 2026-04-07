@@ -1,0 +1,17 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Seaport {
+  id: String!
+  portName: String!
+  locode: String!
+  latitude: Float!
+  longitude: Float!
+  timezone: String
+  countryIso: String
+}
+
+type Query {
+  seaports: [Seaport!]!
+}
